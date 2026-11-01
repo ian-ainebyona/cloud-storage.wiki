@@ -1,30 +1,30 @@
 In pursuit of understanding cloud infrastructure models and the inner workings of cloud systems, I explored Module 2 of the Google Cloud Junior Cybersecurity Certification. During this module, I came across the Google Security Command Center (SCC). Diving into it, I found a multitude of tools that felt somewhat overwhelming, which led me to analyze the structural setup from the bottom up to build a deeper technical foundation.
 I researched tools that offer features similar to SCC. While alternatives exist, I found that they do not offer the exact same suite of tools as SCC. I chose not to deploy complex security emulation environments right away—such as SadCloud, GCP Goat, KillerCoda, or Mad Kubernetes—as I lacked prior operational context on how these tools operate.
 With the help of automated research (AI), I deconstructed what SCC offers and divided my hands-on research into four core working logical blocks:
-Working Logical Blocks
- Block 1: Local Compute & Storage Fundamentals
+# Working Logical Blocks
+ ## Block 1: Local Compute & Storage Fundamentals
     • The execution model (Bare metal vs. Containers)
     • Object Storage Architecture
-Block 2: Identity and Access Controls (IAM)
+## Block 2: Identity and Access Controls (IAM)
     • Cloud Identities
     • Authorization Policies (IAM vs. ACLs)
-Block 3: Infrastructure as Code (IaC) & Security Posture
+## Block 3: Infrastructure as Code (IaC) & Security Posture
     • Declarative Infrastructure
     • Static Posture Management
-Block 4: Runtime Environment & Enterprise Correlation (WPP/SIEM)
+## Block 4: Runtime Environment & Enterprise Correlation (WPP/SIEM)
     • Runtime & Kernel Monitoring
     • Log Aggregation & Dashboards
 
-Environment Setup
+# Environment Setup
 I used a Dedicated Virtual Machine (VM) for this project.
-Why a VM?
+## Why a VM?
     • Dedicated IP address
     • Isolated firewall rules, system users, and system services
     • True remote boundary for testing security policies
-Host Environment: Linux Mint XFCE running under KVM / Virt-Manager.
+## Host Environment: Linux Mint XFCE running under KVM / Virt-Manager.
 I built this cloud lab entirely on local hardware. Relying on commercial cloud providers introduces recurring costs and external network dependencies. By using a local virtualization stack (virt-manager/KVM) with free and open-source software (FOSS), I replicated a private data center environment locally.
 
-Docker Engine & Permission Configuration
+# Docker Engine & Permission Configuration
 Before deploying any storage services, the underlying container runtime must be configured securely and efficiently within the Linux guest environment.
 A. Installation and Group Permissions By default, Docker requires root privileges (sudo docker) to interact with the Docker daemon UNIX socket at /var/run/docker.sock. In an enterprise lab setting, running all container workflows as root introduces security anti-patterns and operational friction.
 Remediation Command: To fix this, add the local user to the docker UNIX group:
